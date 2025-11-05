@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Registration Form</title>
+  <style>
+    :root{--bg:#0b0f17;--card:#0f1620;--accent:#6ee7b7;--muted:#9aa6b2;--danger:#ff6b6b}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:linear-gradient(180deg,#061221 0%, #071627 100%); color:#e6eef6; padding:32px}
+    .container{max-width:920px;margin:0 auto}
+    h1{font-size:1.5rem;margin:0 0 12px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04); padding:20px; border-radius:12px; box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    form{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+    label{display:block;font-size:0.85rem;color:var(--muted); margin-bottom:6px}
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="password"], select, textarea{width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:inherit; outline:none}
+    textarea{resize:vertical; min-height:100px}
+    .full{grid-column:1 / -1}
+    .actions{display:flex; gap:8px; align-items:center; justify-content:flex-end; grid-column:1 / -1; margin-top:6px}
+    button{background:var(--accent); color:#031014; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600}
+    .secondary{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted)}
+    .error{color:var(--danger); font-size:0.85rem; margin-top:6px}
+    .small{font-size:0.85rem; color:var(--muted)}
+    .preview{display:flex; gap:14px; align-items:center}
+    .avatar{width:84px;height:84px;border-radius:10px;background:linear-gradient(135deg,#0f1724,#111827);display:flex;align-items:center;justify-content:center;border:1px dashed rgba(255,255,255,0.03); overflow:hidden}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .controls{display:flex;gap:8px;align-items:center}
+    .note{font-size:0.8rem;color:var(--muted)}
+    @media (max-width:720px){form{grid-template-columns:1fr} .actions{justify-content:stretch}}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:left}
+    .success{color:#7af3a1}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Student Registration Form</h1>
+    <div class="card">
+      <form id="regForm" novalidate>
+        <div>
+          <label for="firstName">First name *</label>
+          <input id="firstName" name="firstName" type="text" placeholder="Ex: Imran" required />
+          <div class="error" data-for="firstName"></div>
+        </div>
+
+        <div>
+          <label for="lastName">Last name</label>
+          <input id="lastName" name="lastName" type="text" placeholder="Ex: Hossain" />
+        </div>
+
+        <div>
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          <div class="error" data-for="email"></div>
+        </div>
+
+        <div>
+          <label for="phone">Phone *</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91 98XXXXXXXX" required />
+          <div class="error" data-for="phone"></div>
+        </div>
+
+        <div>
+          <label for="dob">Date of birth *</label>
+          <input id="dob" name="dob" type="date" required />
+          <div class="error" data-for="dob"></div>
+        </div>
+
+        <div>
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender">
+            <option value="">Prefer not to say</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="full">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" placeholder="Street, city, state, pin"></textarea>
+        </div>
+
+        <div>
+          <label for="course">Course *</label>
+          <select id="course" name="course" required>
+            <option value="">Select a course</option>
+            <option>Computer Science</option>
+            <option>Electrical Engineering</option>
+            <option>Business Administration</option>
+            <option>Biology</option>
+          </select>
+          <div class="error" data-for="course"></div>
+        </div>
+
+        <div>
+          <label for="year">Academic Year</label>
+          <select id="year" name="year">
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="password">Password *</label>
+          <input id="password" name="password" type="password" required minlength="6" placeholder="6+ characters" />
+          <div class="error" data-for="password"></div>
+        </div>
+
+        <div>
+          <label for="confirm">Confirm password *</label>
+          <input id="confirm" name="confirm" type="password" required />
+          <div class="error" data-for="confirm"></div>
+        </div>
+
+        <div>
+          <label for="profile">Profile photo (optional)</label>
+          <input id="profile" name="profile" type="file" accept="image/*" />
+          <div class="small">Max 2MB. Preview shown to the right.</div>
+        </div>
+
+        <div class="preview">
+          <div class="avatar" id="avatarPreview"> <span class="small">No image</span></div>
+          <div style="flex:1">
+            <div class="note">Preview & quick actions</div>
+            <div class="controls">
+              <button type="button" id="loadSample" class="secondary">Load sample</button>
+              <button type="button" id="clearForm" class="secondary">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="full actions">
+          <div style="flex:1" class="small">All fields marked * are required.</div>
+          <div>
+            <button type="button" id="exportCsv" class="secondary">Export CSV</button>
+            <button type="submit">Register</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="message" class="small" style="margin-top:10px"></div>
+
+      <div id="stored" style="margin-top:14px">
+        <h3 style="margin:8px 0 6px">Saved students</h3>
+        <div id="tableWrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple client-side student registration example
+    const form = document.getElementById('regForm');
+    const avatar = document.getElementById('avatarPreview');
+    const profileInput = document.getElementById('profile');
+    const message = document.getElementById('message');
+    const tableWrap = document.getElementById('tableWrap');
+
+    // Utilities
+    const qs = sel => document.querySelector(sel);
+    const showError = (name, text) => {
+      const el = document.querySelector('[data-for="'+name+'"]');
+      if(el) el.textContent = text || '';
+    }
+
+    function validate(data){
+      let ok = true;
+      showError('firstName',''); showError('email',''); showError('phone',''); showError('dob',''); showError('course',''); showError('password',''); showError('confirm','');
+
+      if(!data.firstName || data.firstName.trim().length < 2){ showError('firstName','First name must be at least 2 characters'); ok = false }
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)){ showError('email','Enter a valid email'); ok = false }
+      if(!/^\+?[0-9]{7,15}$/.test(data.phone.replace(/\s+/g,''))){ showError('phone','Enter a valid phone number (digits only, country code optional)'); ok = false }
+      if(!data.dob){ showError('dob','Please enter date of birth'); ok = false }
+      if(!data.course){ showError('course','Please select a course'); ok = false }
+      if(!data.password || data.password.length < 6){ showError('password','Password must be at least 6 characters'); ok = false }
+      if(data.password !== data.confirm){ showError('confirm','Passwords do not match'); ok = false }
+      return ok;
+    }
+
+    // Load saved students from localStorage
+    function loadStudents(){
+      const raw = localStorage.getItem('students');
+      const arr = raw ? JSON.parse(raw) : [];
+      renderTable(arr);
+      return arr;
+    }
+
+    function renderTable(arr){
+      if(arr.length === 0){ tableWrap.innerHTML = '<div class="small">No saved students yet</div>'; return }
+      let html = '<table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>DOB</th><th></th></tr></thead><tbody>';
+      arr.forEach((s, i)=>{
+        html += `<tr><td>${escapeHtml(s.firstName+' '+(s.lastName||''))}</td><td>${escapeHtml(s.email)}</td><td>${escapeHtml(s.phone)}</td><td>${escapeHtml(s.course)}</td><td>${escapeHtml(s.dob)}</td><td><button data-index="${i}" class="secondary">Delete</button></td></tr>`;
+      });
+      html += '</tbody></table>';
+      tableWrap.innerHTML = html;
+      // attach delete handlers
+      tableWrap.querySelectorAll('button[data-index]').forEach(btn=>btn.addEventListener('click', e=>{
+        const idx = Number(e.currentTarget.dataset.index);
+        const students = loadStudents();
+        students.splice(idx,1);
+        localStorage.setItem('students', JSON.stringify(students));
+        renderTable(students);
+      }))
+    }
+
+    function escapeHtml(str){ return String(str).replace(/[&<>\"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[m] }) }
+
+    // handle file preview
+    profileInput.addEventListener('change', e=>{
+      const file = e.target.files[0];
+      if(!file) return avatar.innerHTML = '<span class="small">No image</span>';
+      if(file.size > 2*1024*1024){ alert('File too big (max 2MB)'); e.target.value = ''; return }
+      const reader = new FileReader();
+      reader.onload = () => { avatar.innerHTML = '<img src="'+reader.result+'" alt="avatar" />'; }
+      reader.readAsDataURL(file);
+    })
+
+    // sample loader
+    document.getElementById('loadSample').addEventListener('click', ()=>{
+      form.firstName.value = 'Imran'; form.lastName.value = 'Shaikh'; form.email.value = 'imran@example.com'; form.phone.value = '+919812345678'; form.dob.value = '2005-06-26'; form.gender.value = 'Male'; form.course.value = 'Computer Science'; form.address.value = 'Dhaka, Bangladesh'; form.year.value = '2nd Year';
+      message.textContent = 'Sample loaded'; setTimeout(()=>message.textContent='',2500);
+    })
+
+    document.getElementById('clearForm').addEventListener('click', ()=>{ form.reset(); avatar.innerHTML = '<span class="small">No image</span>'; document.querySelectorAll('.error').forEach(e=>e.textContent=''); message.textContent = 'Cleared'; setTimeout(()=>message.textContent='',1400)});
+
+    // export CSV
+    document.getElementById('exportCsv').addEventListener('click', ()=>{
+      const students = loadStudents();
+      if(students.length===0){ alert('No students to export'); return }
+      const headers = ['firstName','lastName','email','phone','dob','gender','course','year','address'];
+      const rows = [headers.join(',')].concat(students.map(s=> headers.map(h=> '"'+(s[h] ? s[h].toString().replace(/"/g,'""') : '')+'"').join(',')) ).join('\n');
+      const blob = new Blob([rows],{type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'students.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // form submit
+    form.addEventListener('submit', (ev)=>{
+      ev.preventDefault();
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      // Note: file input is not included in this object; handle separately if needed
+      // basic normalize
+      data.phone = (data.phone || '').trim();
+
+      if(!validate(data)) return message.textContent = 'Fix the errors above';
+
+      // save to localStorage
+      const students = loadStudents();
+      // store minimal info, convert File to dataURL if present
+      const file = profileInput.files[0];
+      if(file){
+        const reader = new FileReader();
+        reader.onload = () => {
+          data.profileDataUrl = reader.result;
+          students.push(data);
+          localStorage.setItem('students', JSON.stringify(students));
+          renderTable(students);
+          message.textContent = 'Registered (saved locally)'; setTimeout(()=>message.textContent='',2200);
+        }
+        reader.readAsDataURL(file);
+      } else {
+        students.push(data);
+        localStorage.setItem('students', JSON.stringify(students));
+        renderTable(students);
+        message.textContent = 'Registered (saved locally)'; setTimeout(()=>message.textContent='',2200);
+      }
+
+      // Example: to send to a server, you could do this here (uncomment and adapt):
+      /*
+      fetch('/api/register', {
+        method: 'POST',
+        body: formData
+      }).then(r=>r.json()).then(resp => {
+        console.log('server response', resp)
+      }).catch(err=> console.error(err));
+      */
+
+      form.reset(); avatar.innerHTML = '<span class="small">No image</span>';
+    });
+
+    // initial render
+    loadStudents();
+  </script>
+</body>
+</html>
